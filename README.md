@@ -53,7 +53,7 @@ The job runs once a day at about 07:07 Vietnam time (00:07 UTC) on GitHub Action
 `demo.py` uses the required system prompt and searches the same store through the API. The screenshot shows this terminal output instead of AI Studio.
 
 ```shell
-docker run --rm -e API_KEY=your-gemini-api-key main.py python demo.py "How do I create a playlist?"
+docker run --rm -e API_KEY=your-gemini-api-key main.py python demo.py "How do I add a YouTube video?"
 ```
 
 ![Terminal output of demo.py answering a sample question, with the article URL](Demo_Image.png)
