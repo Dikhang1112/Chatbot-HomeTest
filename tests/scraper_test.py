@@ -20,7 +20,6 @@ class MockData:
 
 @pytest.fixture
 def pages(monkeypatch):
-    """Replace requests.get with a fake that looks up its response by URL."""
     page_1 = {
         "count": 4,
         "next_page": PAGE_2_URL,
