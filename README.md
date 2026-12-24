@@ -17,23 +17,6 @@ cd Chatbot-HomeTest
 docker build -t main.py .
 ```
 
-### Set up the `.env` file
-
-1. Create the file .env
-
-2. Open `.env` and fill in the values, without quotes or spaces around `=`:
-
-```
-API_KEY=your-gemini-api-key
-GIST_ID=your-gist-id
-GIST_TOKEN=your-github-token
-```
-
-- `API_KEY` is required.
-- `GIST_ID` and `GIST_TOKEN` are optional and only add a line to a public run log. `GIST_ID` is the last part of the URL of your own gist, which must contain a file named `runs.log`. `GIST_TOKEN` is a GitHub token with only the `gist` permission.
-
-Never commit `.env`. It is listed in `.gitignore`.
-
 ## How to run locally
 
 ```shell
