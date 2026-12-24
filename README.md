@@ -1,37 +1,55 @@
 # Chatbot-HomeTest
 The experimental AI chatbot project establishes a supervised, automated data-scraping process designed for learning and knowledge reinforcement.
 
-The program runs once. It downloads every published article from support.optisigns.com, converts each one to Markdown, and syncs the files with a Gemini File Search store named `optibot-articles`: it uploads new and changed articles, skips unchanged ones, and deletes articles that are gone from the site. It exits with 0 on success and 1 on failure.
+The program runs once. It downloads every published article from internet, converts each one to Markdown, and syncs the files with a Gemini File Search: it uploads new and changed articles, skips unchanged ones, and deletes articles that are gone from the site. It exits with 0 on success and 1 on failure.
 
 The first run with a new key uploads about 400 articles one at a time and can take up to an hour. Later runs upload only the changes and usually take under a minute. After a failed run, run it again: it continues from what is already in the store.
 
-Run the offline tests, which need no key, with `python -m pytest -q` from the virtual environment.
-
 ## Setup
 
-You need Docker, or Python 3.13, and a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it. The commands below work only while it is running.
+2. Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+3. Clone the repository and build the image:
 
 ```shell
 git clone https://github.com/Dikhang1112/Chatbot-HomeTest.git
 cd Chatbot-HomeTest
+docker build -t main.py .
 ```
+
+### Set up the `.env` file
+
+1. Create the file .env
+
+2. Open `.env` and fill in the values, without quotes or spaces around `=`:
+
+```
+API_KEY=your-gemini-api-key
+GIST_ID=your-gist-id
+GIST_TOKEN=your-github-token
+```
+
+- `API_KEY` is required.
+- `GIST_ID` and `GIST_TOKEN` are optional and only add a line to a public run log. `GIST_ID` is the last part of the URL of your own gist, which must contain a file named `runs.log`. `GIST_TOKEN` is a GitHub token with only the `gist` permission.
+
+Never commit `.env`. It is listed in `.gitignore`.
 
 ## How to run locally
 
-With Docker:
-
 ```shell
-docker build -t main.py .
 docker run -e API_KEY=your-gemini-api-key main.py
 ```
 
-With Python on Windows (PowerShell):
+Or read all values from the `.env` file, which also writes to the run log if the gist values are set:
 
-```powershell
-py -3.13 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:API_KEY = "your-gemini-api-key"
-.venv\Scripts\python.exe main.py
+```shell
+docker run --env-file .env main.py
+```
+
+Run the offline tests, which need no key:
+
+```shell
+docker run --rm main.py python -m pytest -q
 ```
 
 ## Chunking strategy
@@ -49,10 +67,7 @@ The job runs once a day on DigitalOcean: [log of the last run](https://gist.gith
 `demo.py` uses the required system prompt and searches the same store through the API. The screenshot shows this terminal output instead of AI Studio.
 
 ```shell
-python demo.py "How do I create a playlist?"
+docker run --rm -e API_KEY=your-gemini-api-key main.py python demo.py "How do I create a playlist?"
 ```
 
 ![Terminal output of demo.py answering a sample question, with the article URL](Demo_Image.png)
-
-
-
