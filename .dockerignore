@@ -1,0 +1,8 @@
+.env
+.env.*
+.git/
+.claude/
+.idea/
+.venv/
+articles-md/
+**/__pycache__/
