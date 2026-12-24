@@ -42,7 +42,7 @@ $env:API_KEY = "your-gemini-api-key"
 
 ## Daily job logs
 
-The job runs once a day on DigitalOcean: [log of the last run](https://example.com/replace-with-job-log)
+The job runs once a day on DigitalOcean: [log of the last run](https://gist.github.com/Dikhang1112/a233874db4c47b1468837247f3860deb/revisions)
 
 ## Screenshot ChatBot answer
 
