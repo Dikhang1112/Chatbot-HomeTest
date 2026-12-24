@@ -60,7 +60,10 @@ docker run --rm main.py python -m pytest -q
 
 ## Daily job logs
 
-The job runs once a day on DigitalOcean: [log of the last run](https://gist.github.com/Dikhang1112/a233874db4c47b1468837247f3860deb/revisions)
+The job runs once a day at about 07:07 Vietnam time (00:07 UTC) on GitHub Actions, which builds the Dockerfile and runs the container once.
+
+- [Run log](https://gist.github.com/Dikhang1112/a233874db4c47b1468837247f3860deb): one line per run with the added, updated, skipped and deleted counts
+- [Workflow runs](https://github.com/Dikhang1112/Chatbot-HomeTest/actions/workflows/daily.yml)
 
 ## Screenshot ChatBot answer
 
