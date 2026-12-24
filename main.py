@@ -1,11 +1,17 @@
 import logging
+import os
 import sys
 from pathlib import Path
 
+import requests
+
 from src.converter import save_articles
 from src.scraper import fetch_articles
+from src.sync import sync_articles
+from src.uploader import GEMINI_ERRORS, create_client, find_or_create_store
 
 MARKDOWN_FOLDER = Path("articles-md")
+STORE_DISPLAY_NAME = "optibot-articles"
 
 logger = logging.getLogger(__name__)
 
@@ -16,15 +22,27 @@ def main() -> int:
         format="%(asctime)s %(levelname)s %(message)s",
         stream=sys.stdout,
     )
+    # httpx2, the HTTP client inside google-genai, logs every request at INFO level.
+    logging.getLogger("httpx2").setLevel(logging.WARNING)
+
+    api_key = os.environ.get("API_KEY", "").strip()
+    if not api_key:
+        logger.error("The API_KEY environment variable is missing or empty")
+        return 1
+
     try:
         articles = fetch_articles()
         logger.info("Articles fetched: %d", len(articles))
-        file_count = save_articles(articles, MARKDOWN_FOLDER)
-        logger.info("Markdown files saved: %d", file_count)
-    except Exception:
-        logger.exception("Run failed")
-        return 1
+        saved_count = save_articles(articles, MARKDOWN_FOLDER)
+        logger.info("Markdown files saved: %d", saved_count)
 
+        client = create_client(api_key)
+        store_name = find_or_create_store(client, STORE_DISPLAY_NAME)
+        sync_articles(client, store_name, articles, MARKDOWN_FOLDER)
+    # Any other exception is a bug: Python prints its traceback and exits 1.
+    except (requests.RequestException, *GEMINI_ERRORS, RuntimeError) as error:
+        logger.error("Run failed: %r", error)
+        return 1
     return 0
 
 

@@ -30,7 +30,11 @@ def convert_article(article: dict) -> str:
 
 def replace_iframe_video(soup: BeautifulSoup) -> None:
     for embed in soup.find_all(["iframe", "video"]):
-        address = embed["src"]
+        # A video can keep its address in a <source> tag inside it.
+        source = embed if embed.get("src") else embed.find("source", src=True)
+        if source is None:
+            continue
+        address = source["src"]
         if address.startswith("//"):
             address = "https:" + address
         link = soup.new_tag("a", href=address)

@@ -16,7 +16,6 @@ def fetch_articles() -> list[dict]:
         response = requests.get(next_page_url, timeout=TIMEOUT_SECONDS)
         response.raise_for_status()
         page_data = response.json()
-        # Combine data
         all_articles.extend(page_data["articles"])
         reported_counts.add(page_data["count"])
         next_page_url = page_data["next_page"]
